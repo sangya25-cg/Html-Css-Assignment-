@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard – CG Infinity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <a href="index.html">
+      <img src="./photos/logo.png" alt="CG Infinity logo" class="left-logo">
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <button class="nav-logout" onclick="window.location.href='login.html'">Logout</button>
+    </nav>
+  </header>
+
+  <!-- ── Dashboard body ── -->
+  <main class="dash-main">
+
+    <!-- Profile Banner -->
+    <div class="dash-profile-banner">
+
+      <!-- Avatar upload -->
+      <div class="avatar-wrapper" onclick="document.getElementById('avatarInput').click()" title="Click to upload photo">
+        <div class="avatar-circle" id="avatarCircle">
+          <span class="avatar-icon">&#128100;</span>
+        </div>
+        <label class="avatar-upload-label" for="avatarInput">&#43;</label>
+        <input type="file" id="avatarInput" accept="image/*">
+      </div>
+
+      <!-- User card -->
+      <div class="user-card">
+        <div class="user-name">Sangya Ojha</div>
+        <div class="user-emp">Employee Code: <span>INT 241</span></div>
+      </div>
+
+    </div>
+
+    <!-- Tabs + Frame -->
+    <div class="dash-content-area">
+
+      <!-- Tab buttons -->
+      <div class="dash-tabs">
+        <button class="dash-tab-btn active" onclick="switchTab('personal', this)">Personal Info</button>
+        <button class="dash-tab-btn" onclick="switchTab('skills', this)">Technical Skills</button>
+        <button class="dash-tab-btn" onclick="switchTab('contact', this)">Contact Info</button>
+      </div>
+
+      <!-- Content frame -->
+      <div class="dash-frame">
+
+        <!-- Personal Info Panel -->
+        <div id="panel-personal" class="tab-panel active">
+          <div class="panel-title">Personal Information</div>
+          <table class="info-table">
+            <tr>
+              <td>Full Name</td>
+              <td>Sangya Ojha</td>
+            </tr>
+            <tr>
+              <td>Employee Code</td>
+              <td>INT 241</td>
+            </tr>
+            <tr>
+              <td>Date of Birth</td>
+              <td>14 March 2003</td>
+            </tr>
+            <tr>
+              <td>Gender</td>
+              <td>Female</td>
+            </tr>
+            <tr>
+              <td>Department</td>
+              <td>Information Technology</td>
+            </tr>
+            <tr>
+              <td>Designation</td>
+              <td>Software Engineer Intern</td>
+            </tr>
+            <tr>
+              <td>Joining Date</td>
+              <td>01 January 2025</td>
+            </tr>
+            <tr>
+              <td>Location</td>
+              <td>Kathmandu, Nepal</td>
+            </tr>
+          </table>
+        </div>
+
+        <!-- Technical Skills Panel -->
+        <div id="panel-skills" class="tab-panel">
+          <div class="panel-title">Technical Skills</div>
+          <div class="skills-grid">
+            <div class="skill-brick">HTML5</div>
+            <div class="skill-brick">CSS3</div>
+            <div class="skill-brick">JavaScript</div>
+            <div class="skill-brick">Python</div>
+            <div class="skill-brick">Java</div>
+            <div class="skill-brick">React</div>
+            <div class="skill-brick">Node.js</div>
+            <div class="skill-brick">SQL</div>
+            <div class="skill-brick">Git &amp; GitHub</div>
+            <div class="skill-brick">REST APIs</div>
+            <div class="skill-brick">Salesforce</div>
+            <div class="skill-brick">Cloud (AWS)</div>
+          </div>
+        </div>
+
+        <!-- Contact Info Panel -->
+        <div id="panel-contact" class="tab-panel">
+          <div class="panel-title">Contact Information</div>
+          <ul class="contact-list">
+            <li>
+              <span class="ci-icon">&#9993;</span>
+              <span class="ci-label">Email</span>
+              <span>sangya.ojha@cginfinity.com</span>
+            </li>
+            <li>
+              <span class="ci-icon">&#128222;</span>
+              <span class="ci-label">Phone</span>
+              <span>+977 98XXXXXXXX</span>
+            </li>
+            <li>
+              <span class="ci-icon">&#127968;</span>
+              <span class="ci-label">Address</span>
+              <span>Kathmandu, Nepal</span>
+            </li>
+            <li>
+              <span class="ci-icon">&#128101;</span>
+              <span class="ci-label">LinkedIn</span>
+              <span>linkedin.com/in/sangyaojha</span>
+            </li>
+            <li>
+              <span class="ci-icon">&#128187;</span>
+              <span class="ci-label">GitHub</span>
+              <span>github.com/sangyaojha</span>
+            </li>
+          </ul>
+        </div>
+
+      </div><!-- /dash-frame -->
+    </div><!-- /dash-content-area -->
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="footer-text">Established @1999</div>
+  </footer>
+
+  <script>
+    /* ── Tab switching ── */
+    function switchTab(tab, btn) {
+      // Hide all panels
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      // Remove active from all tab buttons
+      document.querySelectorAll('.dash-tab-btn').forEach(b => b.classList.remove('active'));
+      // Activate selected
+      document.getElementById('panel-' + tab).classList.add('active');
+      btn.classList.add('active');
+    }
+
+    /* ── Avatar upload preview ── */
+    document.getElementById('avatarInput').addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function (e) {
+        const circle = document.getElementById('avatarCircle');
+        circle.innerHTML = '<img src="' + e.target.result + '" alt="Profile photo">';
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+
+</body>
+</html>

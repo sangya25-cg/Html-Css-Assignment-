@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – CG Infinity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ── Header ── -->
+  <header>
+    <a href="index.html">
+      <img src="./photos/logo.png" alt="CG Infinity logo" class="left-logo">
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <!-- ── Hero Image ── -->
+  <section class="contact-hero">
+    <img src="./photos/hero.png" alt="CG Infinity Hero" class="contact-hero-img">
+    <div class="contact-hero-overlay">
+      <h1>Connect With CG Infinity</h1>
+      <p>Your trusted Salesforce partner — we're here to help you grow</p>
+    </div>
+  </section>
+
+  <!-- ── About CG Infinity Salesforce ── -->
+  <section class="contact-about-section">
+    <div class="contact-about-inner">
+      <div class="contact-about-badge">SALESFORCE PARTNER</div>
+      <h2>CG Infinity &amp; Salesforce</h2>
+      <p>
+        CG Infinity is a certified Salesforce consulting partner with over 25 years of enterprise technology experience.
+        We specialize in end-to-end Salesforce implementations — from Sales Cloud and Service Cloud to Marketing Cloud,
+        Pardot, and custom Lightning platform development. Our senior-led teams bring deep CRM expertise, proven
+        delivery playbooks, and an obsession with client outcomes to every engagement.
+      </p>
+      <p>
+        Whether you're migrating a legacy CRM, expanding your Salesforce org, or building AI-powered automation
+        workflows, CG Infinity delivers the strategic vision and hands-on execution that sets us apart. We don't
+        just configure Salesforce — we transform the way your business connects with customers.
+      </p>
+      <div class="contact-about-highlights">
+        <div class="contact-about-stat">
+          <span class="stat-number">25+</span>
+          <span class="stat-label">Years of Expertise</span>
+        </div>
+        <div class="contact-about-stat">
+          <span class="stat-number">500+</span>
+          <span class="stat-label">Salesforce Projects</span>
+        </div>
+        <div class="contact-about-stat">
+          <span class="stat-number">98%</span>
+          <span class="stat-label">Client Satisfaction</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Contact Us ── -->
+  <main class="contact-main">
+
+    <div class="contact-page-title">Get In Touch</div>
+
+    <!-- Contact Form -->
+      <div class="contact-form-panel">
+        <h3>Send Us a Message</h3>
+        <form id="contactForm">
+
+          <div class="form-group">
+            <label for="c-name">Full Name</label>
+            <input type="text" id="c-name" placeholder="Your full name" required>
+          </div>
+
+          <div class="form-group">
+            <label for="c-email">Email Address</label>
+            <input type="email" id="c-email" placeholder="your@email.com" required>
+          </div>
+
+          <div class="form-group">
+            <label for="c-subject">Subject</label>
+            <input type="text" id="c-subject" placeholder="How can we help?" required>
+          </div>
+
+          <div class="form-group">
+            <label for="c-message">Message</label>
+            <textarea id="c-message" placeholder="Write your message here..." required></textarea>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">Send Message</button>
+            <button type="reset" class="btn btn-secondary" onclick="clearMsg()">Clear</button>
+          </div>
+
+        </form>
+      </div>
+
+  </main>
+
+  <!-- ── Footer ── -->
+  <footer class="site-footer">
+    <div class="footer-text">Established @1999</div>
+  </footer>
+
+  <script>
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name    = document.getElementById('c-name').value.trim();
+      const email   = document.getElementById('c-email').value.trim();
+      const subject = document.getElementById('c-subject').value.trim();
+      const message = document.getElementById('c-message').value.trim();
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+      if (!name) { showMsg('Please enter your full name.', 'error'); return; }
+      if (!email) { showMsg('Please enter your email address.', 'error'); return; }
+      if (!emailRegex.test(email)) { showMsg('Please enter a valid email address.', 'error'); return; }
+      if (!subject) { showMsg('Please enter a subject.', 'error'); return; }
+      if (!message) { showMsg('Please enter your message.', 'error'); return; }
+
+      showMsg('Your message has been sent! We will get back to you shortly.', 'success');
+      this.reset();
+    });
+
+    function showMsg(text, type) {
+      let el = document.getElementById('form-msg');
+      if (!el) {
+        el = document.createElement('p');
+        el.id = 'form-msg';
+        el.style.cssText = 'font-size:13px;text-align:center;margin-top:12px;font-weight:600;';
+        document.querySelector('.form-actions').insertAdjacentElement('afterend', el);
+      }
+      el.textContent = text;
+      el.style.color = type === 'success' ? '#4caf82' : '#ff4d4d';
+    }
+
+    function clearMsg() {
+      const el = document.getElementById('form-msg');
+      if (el) el.remove();
+    }
+  </script>
+
+</body>
+</html>

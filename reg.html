@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register – CG Infinity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header>
+    <a href="index.html">
+      <img src="./photos/logo.png" alt="CG Infinity logo" class="left-logo">
+    </a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="form-page-main">
+    <div class="form-card">
+      <h2>REGISTER</h2>
+      <form id="regForm" action="#" method="post">
+
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-email">Email Address</label>
+          <input type="email" id="reg-email" name="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="form-group">
+          <label>Gender</label>
+          <div class="radio-group">
+            <label>
+              <input type="radio" name="gender" value="male" required> Male
+            </label>
+            <label>
+              <input type="radio" name="gender" value="female"> Female
+            </label>
+            <label>
+              <input type="radio" name="gender" value="other"> Other
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="contact">Contact Number</label>
+          <input type="tel" id="contact" name="contact" placeholder="Enter your contact number" required>
+        </div>
+
+        <div class="form-group">
+          <label for="reg-password">Password</label>
+          <input type="password" id="reg-password" name="password" placeholder="Create a password" required>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">Register</button>
+          <button type="reset" class="btn btn-secondary" onclick="clearError()">Reset</button>
+        </div>
+
+      </form>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById('regForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name     = document.getElementById('name').value.trim();
+      const email    = document.getElementById('reg-email').value.trim();
+      const contact  = document.getElementById('contact').value.trim();
+      const password = document.getElementById('reg-password').value.trim();
+      const gender   = document.querySelector('input[name="gender"]:checked');
+      const emailRegex   = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const contactRegex = /^[0-9]{7,15}$/;
+
+      if (!name) {
+        showError('Please enter your full name.');
+        return;
+      }
+      if (!email) {
+        showError('Please enter your email address.');
+        return;
+      }
+      if (!emailRegex.test(email)) {
+        showError('Please enter a valid email address.');
+        return;
+      }
+      if (!gender) {
+        showError('Please select your gender.');
+        return;
+      }
+      if (!contact) {
+        showError('Please enter your contact number.');
+        return;
+      }
+      if (!contactRegex.test(contact)) {
+        showError('Contact number must be 7–15 digits with no spaces.');
+        return;
+      }
+      if (!password) {
+        showError('Please create a password.');
+        return;
+      }
+      if (password.length < 6) {
+        showError('Password must be at least 6 characters.');
+        return;
+      }
+
+      clearError();
+      // Redirect to login page on successful registration
+      window.location.href = 'login.html';
+    });
+
+    function showError(msg) {
+      let err = document.getElementById('form-error');
+      if (!err) {
+        err = document.createElement('p');
+        err.id = 'form-error';
+        err.style.cssText = 'color:#ff4d4d;font-size:13px;text-align:center;margin-top:12px;';
+        document.querySelector('.form-actions').insertAdjacentElement('afterend', err);
+      }
+      err.textContent = msg;
+    }
+
+    function clearError() {
+      const err = document.getElementById('form-error');
+      if (err) err.remove();
+    }
+  </script>
+
+  <footer class="site-footer">
+    <div class="footer-text">Established @1999</div>
+  </footer>
+
+</body>
+</html>
